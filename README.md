@@ -12,9 +12,9 @@ A component is listed here only if it serves the same purpose and behaves the sa
 
 <!-- TODO: Replace the example rows below with the real components from the Figma file. -->
 
-| # | Component | Description | Used In  | Screenshot |
-|---|-----------|-------------|--------------------------------|------------|
-| 1 | Navbar | Top bar show current user's name, role and avtar| in all pages after login | [Screenshot](./public/images/navbar.png) |
+| #   | Component | Description                                      | Used In                  | Screenshot                               |
+| --- | --------- | ------------------------------------------------ | ------------------------ | ---------------------------------------- |
+| 1   | Navbar    | Top bar show current user's name, role and avtar | in all pages after login | [Screenshot](./public/images/navbar.png) |
 
 | 2 | Sidebar | Main Apllication navigation | Projects, My Statistics, Epics, Tasks, Members, Details|[Screenshot](./public/images/sidebar.png) [Screenshot](./public/images/sidebar-active-project.png)
 
@@ -26,10 +26,10 @@ A component is listed here only if it serves the same purpose and behaves the sa
 
 | 7 | Text Link | Bold inline link used for secondary navigation | login(forgot password),signUp (loginin)| [Screenshot](./public//images/textLine.png)[screen2](./public/images/textLine2.png)
 
-| 8 | Text Input | 	Labeled text field for forms (name, email, job title, Add Project,...) | Login, Sign Up (other forms) | | [Screenshot](./public/images/signUp.png)[screen2](./public/images/login.png)
+| 8 | Text Input | Labeled text field for forms (name, email, job title, Add Project,...) | Login, Sign Up (other forms) | | [Screenshot](./public/images/signUp.png)[screen2](./public/images/login.png)
 
 | 9 | Error state | Centered message shown when data fails to load, with an icon, title, description and a retry button | (projectEpics,project Members)[scree](./public/images/Error.png)[screen2](./public/images/Error2.png)
 
-| 10 | BackLink |  Small link with a left arrow icon ("← Back to log in") that returns the user to the login page |  Forgot Password, Reset Password| [screen](./public/images/backline.png)
+| 10 | BackLink | Small link with a left arrow icon ("← Back to log in") that returns the user to the login page | Forgot Password, Reset Password| [screen](./public/images/backline.png)
 
 |11| app layout | Page shell that combines the sidebar, top bar and content area | Projects, Epics (TODO: other authenticated pages) | [screen](./public/images/sidebar.png)
