@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+  /* Font Family */
+  --font-inter: 'Inter', sans-serif;
+
+  /* Display */
+  --text-display-md: 36px;
+  --text-display-md--line-height: 40px;
+  --text-display-md--letter-spacing: -0.5px;
+  --text-display-md--font-weight: 600;
+
+  /* Headings */
+  --text-h1: 30px;
+  --text-h1--line-height: 36px;
+  --text-h1--letter-spacing: -0.4px;
+  --text-h1--font-weight: 600;
+
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h2--letter-spacing: -0.3px;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h3--letter-spacing: -0.2px;
+  --text-h3--font-weight: 700;
+
+  --text-h3-2: 18px;
+  --text-h3-2--line-height: 28px;
+  --text-h3-2--letter-spacing: 0px;
+  --text-h3-2--font-weight: 600;
+
+  /* Body */
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 500;
+
+  --text-body-md-2: 14px;
+  --text-body-md-2--line-height: 20px;
+  --text-body-md-2--font-weight: 400;
+
+  --text-body-md-3: 14px;
+  --text-body-md-3--line-height: 20px;
+  --text-body-md-3--font-weight: 500;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 500;
+
+  --text-body-sm-2: 12px;
+  --text-body-sm-2--line-height: 18px;
+  --text-body-sm-2--font-weight: 400;
+
+  /* Labels */
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 24px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-md-2: 12px;
+  --text-label-md-2--line-height: 18px;
+  --text-label-md-2--font-weight: 700;
+
+  /* Captions */
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 700;
+
+  --text-caption-2: 11px;
+  --text-caption-2--line-height: 16px;
+  --text-caption-2--font-weight: 400;
+
+  /* Micro */
+  --text-micro: 10px;
+  --text-micro--line-height: 15px;
+  --text-micro--font-weight: 700;
+
+  --text-micro-2: 10px;
+  --text-micro-2--line-height: 15px;
+  --text-micro-2--font-weight: 400;
+
+  --text-micro-3: 9px;
+  --text-micro-3--line-height: 14px;
+  --text-micro-3--font-weight: 700;
+
+  --text-micro-4: 8px;
+  --text-micro-4--line-height: 12px;
+  --text-micro-4--font-weight: 700;
+
+  --text-micro-5: 7px;
+  --text-micro-5--line-height: 10.5px;
+  --text-micro-5--font-weight: 700;
+
+  /* Primary Colors */
+  --color-primary: #041b3c;
+  --color-primary-blue: #003d9b;
+  --color-primary-action: #0052cc;
+  --color-primary-light: #82c5ff;
+  --color-primary-dark: #001848;
+
+  /* Background Colors */
+  --color-background: #ffffff;
+  --color-background-light: #f9f9ff;
+  --color-surface: #f0f1f5;
+
+  /* Text Colors */
+  --color-text-primary: #222529;
+  --color-text-secondary: #434654;
+  --color-text-muted: #737685;
+
+  /* Palette */
+  --color-palette-001: #434654;
+  --color-palette-002: #d7e2ff;
+  --color-palette-003: #f1f3ff;
+  --color-palette-004: #94a3b8;
+  --color-palette-005: rgb(4 27 60 / 70%);
+  --color-palette-006: rgb(195 198 214 / 30%);
+  --color-palette-007: #737685;
+  --color-palette-008: rgb(67 70 84 / 60%);
+  --color-palette-009: #64748b;
+  --color-palette-010: rgb(0 0 0 / 10%);
+  --color-palette-011: rgb(67 70 84 / 80%);
+  --color-palette-012: #4f5f7b;
+  --color-palette-013: #6b7280;
+  --color-palette-014: #e0e8ff;
+  --color-palette-015: rgb(4 27 60 / 40%);
+  --color-palette-016: rgb(195 198 214 / 10%);
+  --color-palette-017: #e8edff;
+  --color-palette-018: #dae2ff;
+  --color-palette-019: rgb(255 255 255 / 0.2);
+  --color-palette-020: #004e32;
+  --color-palette-023: #0f172a;
+  --color-palette-027: #51617e;
+  --color-palette-030: #ffdad6;
+  --color-palette-032: #002113;
+  --color-palette-033: #930046;
+  --color-palette-037: #c8d5e1;
+  --color-palette-038: rgb(0 81 156 / 5%);
+  --color-palette-041: #c3c6d6;
+  --color-palette-044: #005235;
+  --color-palette-046: #020617;
+  --color-palette-051: #8c97a7;
+  --color-palette-054: rgb(130 248 190 / 30%);
+  --color-palette-061: #d6e3ff;
+
+  /* Status Colors */
+  --color-error: #ba1a1a;
+  --color-success: #82f9be;
+  --color-success-dark: #008544;
+}
