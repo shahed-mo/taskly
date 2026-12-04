@@ -112,6 +112,8 @@
   --color-background: #ffffff;
   --color-background-light: #f9f9ff;
   --color-surface: #f0f1f5;
+  --color-background-page: #fafafb;
+  --color-background-card: #fafafa;
 
   /* Text Colors */
   --color-text-primary: #222529;
