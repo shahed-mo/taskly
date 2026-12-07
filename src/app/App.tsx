@@ -1,4 +1,3 @@
-
 import { Routes, Route, Navigate } from "react-router";
 
 import SignUpPage from "../features/auth/pages/SignUpPage";
@@ -27,6 +26,9 @@ const App = () => {
           <Route path="/project" element={<Project />} />
         </Route>
       </Route>
+
+      {/* Unknown paths: guests end up on /login through ProtectedRoute */}
+      <Route path="*" element={<Navigate to="/project" replace />} />
     </Routes>
   );
 };

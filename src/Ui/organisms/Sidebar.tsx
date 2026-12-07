@@ -8,6 +8,7 @@ import ChevronLeftIcon from "../../icon/ChevronLeftIcon.svg?react";
 import ChevronRightIcon from "../../icon/ChevronRightIcon.svg?react";
 import LogoutIcon from "../../icon/logout.svg?react";
 import ActiveProjectLinks from "../molecules/ActiveProjectLinks";
+import { useAuth } from "../../features/auth/hooks/useAuth";
 
 const navItems = [
   { to: "/project", label: "Project", icon: FolderIcon },
@@ -20,8 +21,14 @@ type SidebarProps = {
 };
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
+  const { signOut } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const isCollapsed = collapsed && !isOpen;
+
+  const handleLogout = () => {
+    onClose?.();
+    void signOut();
+  };
 
   return (
     <aside
@@ -102,15 +109,17 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           )}
         </button>
 
-        {/* Logout - UI Only */}
+        {/* Logout */}
         <button
           type="button"
+          onClick={handleLogout}
           title={isCollapsed ? "Logout" : undefined}
+          aria-label="Logout"
           className={`flex items-center gap-3 rounded-md py-2 text-sm font-medium text-red-600 hover:bg-red-50 ${
             isCollapsed ? "justify-center" : "px-3"
           }`}
         >
-          <LogoutIcon className="size-4 shrink-0" />
+          <LogoutIcon className="size-4 shrink-0" aria-hidden="true" />
           {!isCollapsed && <span>Logout</span>}
         </button>
       </div>

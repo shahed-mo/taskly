@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 
@@ -14,7 +13,7 @@ import {
   type SignUpFormValues,
 } from "../schemas/signUpSchema";
 
-import { signUp } from "../sevices/authService";
+import { signUp } from "../services/authService";
 import EyeIcon from "../../../icon/Eye.svg?react";
 
 const SignUpForm = () => {
@@ -26,10 +25,13 @@ const SignUpForm = () => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
   });
+
+  const password = useWatch({ control, name: "password" });
 
   const onSubmit = async (data: SignUpFormValues) => {
     setServerError(null);
@@ -73,8 +75,6 @@ const SignUpForm = () => {
           hint="3-50 characters, letters only."
           {...register("name")}
           error={errors.name?.message}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "signup-name-error" : undefined}
         />
       </div>
 
@@ -87,8 +87,6 @@ const SignUpForm = () => {
           placeholder="yourname@company.com"
           {...register("email")}
           error={errors.email?.message}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "signup-email-error" : undefined}
         />
       </div>
 
@@ -104,10 +102,6 @@ const SignUpForm = () => {
           placeholder="e.g. Project Manager"
           {...register("jobTitle")}
           error={errors.jobTitle?.message}
-          aria-invalid={Boolean(errors.jobTitle)}
-          aria-describedby={
-            errors.jobTitle ? "signup-job-title-error" : undefined
-          }
         />
       </div>
 
@@ -118,14 +112,9 @@ const SignUpForm = () => {
           label="Password"
           type={showPassword ? "text" : "password"}
           placeholder="Password"
-          {...register("password")}
+          {...register("password", { deps: ["confirmPassword"] })}
           error={errors.password?.message}
-          aria-invalid={Boolean(errors.password)}
-          aria-describedby={
-            errors.password
-              ? "signup-password-error"
-              : "password-hints"
-          }
+          aria-describedby="password-hints"
           rightElement={
             <button
               type="button"
@@ -153,12 +142,6 @@ const SignUpForm = () => {
           placeholder="Repeat your password"
           {...register("confirmPassword")}
           error={errors.confirmPassword?.message}
-          aria-invalid={Boolean(errors.confirmPassword)}
-          aria-describedby={
-            errors.confirmPassword
-              ? "signup-confirm-password-error"
-              : undefined
-          }
         />
       </div>
 
@@ -167,7 +150,7 @@ const SignUpForm = () => {
         id="password-hints"
         className="order-2 md:order-3 md:col-span-2"
       >
-        <PasswordHints />
+        <PasswordHints password={password} />
       </div>
 
       {/* Submit Button */}

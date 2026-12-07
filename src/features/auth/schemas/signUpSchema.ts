@@ -1,4 +1,6 @@
 import {z} from "zod"
+import { passwordSchema } from "./passwordSchema"
+import { emailSchema } from "./emailSchema"
 
 export const signUpSchema = z.object({
 
@@ -8,19 +10,17 @@ export const signUpSchema = z.object({
         "Name must contain letters only with single spaces between words"
       ),
 
-    email: z.email("please enter valid Email").min(1,"Email is required"),
+    email: emailSchema,
 
-    password: z.string().min(1,"Password is required").min(8,"password must be at leat 8 characters")
-    .max(64,"Password must not exceed 64 characters").regex(/^\S+$/, "Password must not contain spaces")
-    .regex(/[A-Z]/,"At least one uppercase letter is required").regex(/[a-z]/,"At least one lowercase letter is required")
-    .regex(/[0-9]/, "At least one number is required").regex(/[^\p{L}\p{N}\s]/u,"At least one special character is required"),
+    password: passwordSchema,
 
     confirmPassword: z.string().min(1,"Please confirm your password"),
     
-    jobTitle: z.string().optional(),
+    // Blank input ("" or spaces only) is normalized to undefined
+    jobTitle: z.string().trim().transform((v) => (v === "" ? undefined : v)).optional(),
 
 
-}).refine((data)=>data.password === data.confirmPassword,{
+}).refine((data)=>!data.confirmPassword || data.password === data.confirmPassword,{
      message: "Passwords do not match",
      path:["confirmPassword"]
 })

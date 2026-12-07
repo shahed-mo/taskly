@@ -8,17 +8,19 @@ import TextLink from "./TextLink";
 import PrimaryButton from "./PrimaryButton";
 
 import {
-  LoginSchema,
+  loginSchema,
   type LoginFormValues,
   type LoginFormData,
 } from "../schemas/loginSchema";
 
-import { login } from "../sevices/login";
+import { login } from "../services/login";
 import { saveSession } from "../utils/authStorage";
+import { useAuth } from "../hooks/useAuth";
 import EyeIcon from "../../../icon/Eye.svg?react";
 
 const LoginForm = () => {
   const navigate = useNavigate();
+  const { refreshAuth } = useAuth();
 
   const [errorMessage, setErrorMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -28,7 +30,7 @@ const LoginForm = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues, unknown, LoginFormData>({
-    resolver: zodResolver(LoginSchema),
+    resolver: zodResolver(loginSchema),
   });
 
   const emailField = register("email");
@@ -40,6 +42,7 @@ const LoginForm = () => {
     try {
       const result = await login(data);
       saveSession(result, data.rememberMe);
+      await refreshAuth();
       navigate("/project",{replace:true});
     } catch (error) {
       setErrorMessage(
@@ -64,8 +67,6 @@ const LoginForm = () => {
         placeholder="yourname@company.com"
         {...emailField}
         error={errors.email?.message}
-        aria-invalid={Boolean(errors.email)}
-        aria-describedby={errors.email ? "email-error" : undefined}
       />
 
       {/* Password */}
@@ -76,8 +77,6 @@ const LoginForm = () => {
         placeholder="Password"
         {...passwordField}
         error={errors.password?.message}
-        aria-invalid={Boolean(errors.password)}
-        aria-describedby={errors.password ? "password-error" : undefined}
         rightElement={
           <button
             type="button"
@@ -119,12 +118,13 @@ const LoginForm = () => {
           Remember Me
         </label>
 
-        <TextLink
+{/* forget password */}
+        {/* <TextLink
           to=""
           className="text-primary-dark text-body-md"
         >
           Forgot Password?
-        </TextLink>
+        </TextLink> */}
       </div>
 
       {/* Submit */}

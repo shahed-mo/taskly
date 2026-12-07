@@ -1,13 +1,14 @@
 import {z} from "zod"
+import { emailSchema } from "./emailSchema"
 
-export const LoginSchema = z.object({
+export const loginSchema = z.object({
 
-    email: z.email("Please enter Valid Email").min(1,"Email is required"),
+    email: emailSchema,
     password: z.string().min(1,"Password is required"),
     rememberMe:z.boolean().default(false)
 
 
 })
 
-export type LoginFormValues = z.input<typeof LoginSchema>;
-export type LoginFormData = z.output<typeof LoginSchema>;
+export type LoginFormValues = z.input<typeof loginSchema>;
+export type LoginFormData = z.output<typeof loginSchema>;
