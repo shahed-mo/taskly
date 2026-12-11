@@ -1,4 +1,4 @@
-## Weekly Submission — Week [2]
+## Weekly Submission — Week [3]
 
 ### 1. Submission Summary
 
@@ -8,9 +8,11 @@ Implemented user authentication and the initial authenticated application layout
 
 | Task ID | Task title | Status |
 |---|---|---|
-| TM-03 | User Registration | Completed |
-| TM-04 | User Login | Completed |
-| TM-06 | Implement Authenticated Layout – Navbar, Sidebar & Mobile Navigation | Completed |
+| TM-07 | Fix all issues in previous tasks | Completed |
+| TM-08 | Implement Secure User Logout | Completed |
+| TM-09 | Create New Project| Completed |
+| TM-10 | Implement Project Listing Page | Completed |
+| TM-12 | Handle Current Active Project Navigation Visibility | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
@@ -18,9 +20,10 @@ Each completed task has its own Jam.dev recording.
 
 | Task ID | Task title | Jam.dev recording |
 |---|---|---|
-| TM-03 | User Registration | [Watch recording](https://jam.dev/c/d3a78021-e449-44d1-b463-3708ecb0a180) |
-| TM-04 | User Login | [Watch recording](https://jam.dev/c/b78095b5-0957-4380-91d1-d359d6e009ba) |
-| TM-06 | Authenticated Layout | [Watch recording](https://jam.dev/c/1306006c-3dfc-4be1-81d0-146de881c73a) |
+| TM-08 | Implement Secure User Logout | [Watch recording](https://jam.dev/c/0b491e11-4ca0-4d10-953e-ed39b3486a98) |
+| TM-09 | Create New Project | [Watch recording](https://jam.dev/c/4946041d-56db-4472-8e79-8cbed84f3a9d) |
+| TM-10 | Implement Project Listing Page | [Watch recording](https://jam.dev/c/2ceab447-958d-41a0-888e-a65e7fdeb130) |
+| TM-12 |  Handle Current Active Project Navigation Visibility | [Watch recording](https://jam.dev/c/2ceab447-958d-41a0-888e-a65e7fdeb130) |
 
 **Recording checklist**
 - [x] Every completed task has its own Jam.dev recording.
@@ -30,26 +33,39 @@ Each completed task has its own Jam.dev recording.
 
 ### 4. Implementation Details
 
-- Integrated Supabase Authentication for user registration and login.
-- Used React Hook Form and Zod for form handling and validation.
-- Implemented Access Token and Refresh Token handling.
-- Added session management and Remember Me functionality.
-- Implemented ProtectedRoute and GuestRoute to control access based on authentication status.
-- Created reusable UI components, including Button, TextInput, and Avatar.
-- Built the authenticated application layout with Navbar, Sidebar, and Mobile Bottom Navigation.
-- Organized authentication code into components, pages, schemas, services, and utilities.
+- Fixed issues identified in previous tasks and improved the existing application structure.
+- Implemented secure user logout and updated the authentication state after signing out.
+- Integrated Supabase APIs to create and manage projects.
+- Implemented the Create New Project feature with form validation using React Hook Form and Zod.
+- Built the Project Listing Page to display the user's projects.
+- Created reusable project components, including ProjectCard, ProjectForm, ProjectsList, and loading, empty, and error states.
+- Implemented ActiveProjectContext to manage the currently selected project.
+- Used the project ID from the URL to determine the active project dynamically.
+- Persisted active project information using sessionStorage.
+- Displayed the active project name in the Sidebar accordion.
+- Implemented dynamic navigation links for Epics, Tasks, Members, and Details.
+- Supported project navigation in both expanded and collapsed Sidebar states.
+- Updated Mobile Bottom Navigation to always display all required navigation links.
+- Implemented active navigation styling based on the current URL.
+- Updated application routes and integrated the project features into the authenticated layout.
 
 ### 5. Testing & Validation
 
 The following checks were performed:
 
-- [x] All submitted tasks were tested manually.
-- [x] Main user flows work as expected.
-- [x] Relevant edge cases were tested.
-- [x] Responsive behavior was checked where applicable.
-- [x] API success, loading, empty, and error states were checked where applicable.
-- [x] Browser console has no unexpected errors or React warnings.
+- [x] Completed tasks were tested manually.
+- [x] User logout flow was tested.
+- [x] Project creation flow was tested.
+- [x] Project listing was tested.
+- [x] Selecting a project and navigating to its pages was tested.
+- [x] Active project ID and project title were verified.
+- [x] Expanded and collapsed Sidebar navigation was tested.
+- [x] Mobile Bottom Navigation visibility and navigation were tested.
+- [x] Login redirect to `/project` was verified.
+- [x] ESLint passes (`pnpm lint`).
+- [x] Production build completes successfully (`pnpm build`).
 - [ ] Network tab has no unexpected failed requests.
+- [ ] Browser console has no unexpected errors or React warnings.
 
 ### 6. Pre-submission Checklist
 
@@ -78,17 +94,27 @@ The following checks were performed:
 - [ ] No unrelated changes are included.
 - [x] Commit message is meaningful.
 - [ ] I reviewed the complete diff before requesting review.
-- [x] GitHub reports that the branches can be automatically merged.
+- [ ] GitHub reports that the branches can be automatically merged.
+
+**Git information**
+- Branch: `week-03`
+- Commit: `c6bc4eb`
+- Commit message: `feat: implement project navigation and project management`
+- Pull Request: [Add PR link]
 
 ### 8. Challenges, Questions & Mentor Feedback
 
-- **Challenges / blockers:** Implementing session management, token refresh handling, and route protection.
-- **Questions:** Feedback on the authentication flow and token refresh implementation.
-- **Areas where I want feedback:** Authentication architecture, session handling, and route protection.
+- **Challenges / blockers:** Managing the active project state across different routes, keeping the Sidebar and Mobile Bottom Navigation synchronized with the current project, and handling project-related navigation dynamically.
+- **Questions:** Feedback on the ActiveProjectContext implementation and the approach used to manage the active project based on the current URL.
+- **Areas where I want feedback:** Project architecture, state management, dynamic routing, and responsive navigation.
 
 ### 9. Self-review
 
-Reviewed the authentication implementation, route protection, reusable components, and application layout. Both lint and production build commands completed successfully. Further improvements can be made based on mentor feedback.
+Reviewed the project creation and listing features, secure logout implementation, active project context, and responsive navigation behavior.
+
+The ESLint check and production build completed successfully. The main user flows were tested manually, including logout, project creation, project selection, and navigation across project-related routes.
+
+Further improvements can be made based on mentor feedback.
 
 ---
 
