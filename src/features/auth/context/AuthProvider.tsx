@@ -56,6 +56,9 @@ const loadAuthState = async (): Promise<AuthState> => {
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
+    const [isSigningOut, setIsSigningOut] = useState(false);
+    const isSigningOutRef = useRef(false);
+    const [logoutError, setLogoutError] = useState<string | null>(null);
     const [state, setState] = useState<AuthState>({
         status: "loading",
         user: null,
@@ -86,29 +89,59 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     }, []);
 
-    const signOut = useCallback(async () => {
-        const session = getSession();
+  const signOut = useCallback(async () => {
+    if (isSigningOutRef.current) return;
 
-        // Local sign out first, so the UI never waits on the network
-        requestId.current++;
+    const session = getSession();
+
+    if (!session?.access_token) {
+        setLogoutError("No active session found. Please try again.");
+        return;
+    }
+
+    isSigningOutRef.current = true;
+    setIsSigningOut(true);
+    setLogoutError(null);
+
+    requestId.current++;
+
+    try {
+        await logout(session.access_token);
+
         clearSession();
         setState(UNAUTHENTICATED);
+    } catch {
+        setLogoutError(
+            "Logout failed, please try again."
+        );
+    } finally {
+        isSigningOutRef.current = false;
+        setIsSigningOut(false);
+    }
+}, []);
 
-        // Best effort: revoke the session on Supabase
-        if (session?.access_token) {
-            try {
-                await logout(session.access_token);
-            } catch {
-                // ignore: the user is already signed out locally
-            }
-        }
-    }, []);
+const clearLogoutError = useCallback(() => {
+    setLogoutError(null);
+}, []);
 
-    const value = useMemo(
-        () => ({ ...state, refreshAuth, signOut }),
-        [state, refreshAuth, signOut]
-    );
-
+const value = useMemo(
+    () => ({
+        ...state,
+        logoutError,
+        isSigningOut,
+        refreshAuth,
+        signOut,
+        clearLogoutError
+    }),
+    [
+        state,
+        logoutError,
+        isSigningOut,
+        refreshAuth,
+        signOut,
+        clearLogoutError
+    ]
+);
     return (
         <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
     );

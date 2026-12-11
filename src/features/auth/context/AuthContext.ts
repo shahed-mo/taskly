@@ -13,8 +13,11 @@ export type AuthContextValue = {
     status: AuthStatus;
     user: User | null;
     error: string | null;
+    isSigningOut:boolean;
+    logoutError: string | null;
     refreshAuth: () => Promise<void>;
     signOut: () => Promise<void>;
+    clearLogoutError: () => void;
 };
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
