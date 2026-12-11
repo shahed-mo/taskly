@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { NavLink } from "react-router";
 
@@ -21,13 +22,15 @@ type SidebarProps = {
 };
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
-  const { signOut } = useAuth();
+  const { signOut, isSigningOut } = useAuth();
+
   const [collapsed, setCollapsed] = useState(false);
   const isCollapsed = collapsed && !isOpen;
 
-  const handleLogout = () => {
-    onClose?.();
-    void signOut();
+  const handleLogout = async () => {
+    if (isSigningOut) return;
+
+    await signOut();
   };
 
   return (
@@ -47,6 +50,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         }`}
       >
         <LogoIcon className="size-5 text-primary-dark" />
+
         {!isCollapsed && (
           <h1 className="text-lg font-bold tracking-wide text-primary-dark">
             TASKLY
@@ -90,7 +94,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
       {/* Bottom Actions */}
       <div className="flex flex-col gap-1 border-t border-gray-200 px-3 py-4">
-        {/* Collapse: ديسكتوب بس */}
+        {/* Collapse */}
         <button
           type="button"
           onClick={() => setCollapsed((prev) => !prev)}
@@ -113,14 +117,18 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         <button
           type="button"
           onClick={handleLogout}
+          disabled={isSigningOut}
           title={isCollapsed ? "Logout" : undefined}
           aria-label="Logout"
-          className={`flex items-center gap-3 rounded-md py-2 text-sm font-medium text-red-600 hover:bg-red-50 ${
+          className={`flex items-center gap-3 rounded-md py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 ${
             isCollapsed ? "justify-center" : "px-3"
           }`}
         >
           <LogoutIcon className="size-4 shrink-0" aria-hidden="true" />
-          {!isCollapsed && <span>Logout</span>}
+
+          {!isCollapsed && (
+            <span>{isSigningOut ? "Logging out..." : "Logout"}</span>
+          )}
         </button>
       </div>
     </aside>

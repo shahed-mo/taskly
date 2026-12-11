@@ -35,7 +35,7 @@ const TextInput = forwardRef<HTMLInputElement, Props>(
 
     return (
       <div className="flex flex-col gap-2">
-        <label htmlFor={id} className="text-micro text-palette-012 ">
+        <label htmlFor={id} className="md:text-micro text-caption text-palette-012 ">
           {label}
         </label>
         <div className="relative">

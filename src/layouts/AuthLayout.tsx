@@ -5,9 +5,16 @@ import AuthLoading from "../features/auth/components/AuthLoading";
 import Navbar from "../Ui/organisms/Navbar";
 import Sidebar from "../Ui/organisms/Sidebar";
 import MobileBottomNav from "./MobileBottomNav";
-
+import Toast from "../Ui/atoms/Toast";
+import { ActiveProjectProvider } from "../features/projects/context/ActiveProjectProvider";
 const AuthLayout = () => {
-  const { status, user, error } = useAuth();
+  const {
+    status,
+    user,
+    error,
+    logoutError,
+    clearLogoutError
+} = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   if (status === "loading") {
@@ -43,6 +50,7 @@ const AuthLayout = () => {
   }
 
   return (
+    <ActiveProjectProvider>
     <div className="flex h-screen">
       {/* sidebar */}
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
@@ -59,7 +67,14 @@ const AuthLayout = () => {
         </main>
         <MobileBottomNav />
       </div>
+      {logoutError && (
+    <Toast
+        message={logoutError}
+        onClose={clearLogoutError}
+    />
+)}
     </div>
+    </ActiveProjectProvider>
   );
 };
 

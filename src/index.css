@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 @import 'tailwindcss';
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
 @theme {
   /* Font Family */
@@ -17,6 +21,14 @@
   --text-h1--line-height: 36px;
   --text-h1--letter-spacing: -0.4px;
   --text-h1--font-weight: 600;
+
+
+  --text-h1-2:36px;
+  --text-h1-2--line-height: 40px;
+  --text-h1-2--letter-spacing: -0.5px;
+  --text-h1-2--font-weight: 600;
+  
+
 
   --text-h2: 24px;
   --text-h2--line-height: 32px;
